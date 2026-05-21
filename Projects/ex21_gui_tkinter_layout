@@ -1,0 +1,97 @@
+# 배치 layout - pack
+# tkinter 에서 widget(이미지, 버튼 레이블 등등)들을 배치하는 3가지 방법
+# pack(), : 팩 쌓는 것처럼 박스 쌓는 것,  grid() 행렬 , place() 놓다.. 내가 원하는 위치에 넣는것.
+
+# 0. 파이썬 GUI 용 표준모듈 사용
+
+# import tkinter
+# tkinter.Button()
+# tkinter.Label()
+
+# from tkinter import Button,Label,Checkbutton
+
+from tkinter import *
+
+
+#1. 최상위 윈도우 만들기 
+# 윈도우 창 만들기..
+window = Tk() # 이것은 클래스 객체 생성이다...
+window.title('gui layout')
+window.geometry('400x300+100+50') # 너비x높이+x좌표+y좌표    : 점, 선, 면에 대한 이야기 400x300,
+window.resizable(False,False)  # 가로, 세로 사이즈 조절 못해..
+
+
+#3. 내가 원하는 위치에 위젯을 배치하는 방법 
+# 위세들을 배치laout 하는 3가지 방법
+
+#1) pack() : 차례대로 놓여지는 방식  ( 다른 위젯위에 놓여지지 않음...)
+# 위제은 네모난 액자를 거는 느낌.. 경계선이 있는 것이 있는것 없는것이 있다.
+btn1=Button(window,text='button #1')   # 설계도면데로 찍어내라.. -> 객체 생성  : 붙일 대상 windown , 버튼이 보여줄 글씨 속성
+# 버튼 객체 생성했다고 함.
+# 위에서 부터 차례대로 내려가면서 붙여짐. 
+
+# 어이 but1번아 ,, 우리는 너를 배치시킬거야.
+btn1.pack() # 위쪽 가운데.
+# btn1.pack(side='left') # 배치 방향 설정. 왼쪽 가운데 
+btn1.pack(side='left', anchor='n') # 배치 방향 설정. 왼쪽 가운데  , 닻 anchor 를 내려라.... 북쪽에 n ( north)
+
+
+btn2=Button(window,text='button #2')
+btn2.pack(side='right',fill='y') # y 축을 채울게 , x축을 채울게 , 둘다 채울게...
+
+btn3 = Button(window, text='button #3')  
+btn3.pack(side='top',anchor='e')  # 2번이 있는 끝까지 안가고 그 옆에 붙음.
+
+btn4= Button(window,text='button #4')
+btn4.pack(side='bottom', fill='x') # 왼쪽 끝까지 안가는 이유는 버튼 1때문.
+# 같은 위치에 다른 위젯이 있으면 그 옆,위,아래에 배치
+btn5 = Button(window,text='button #5')
+btn5.pack(side='bottom') # 버튼 4 위에 쌓인다. 
+
+#2) place() : 절대 위치 지정... 좌표로 위치를 지정하기에 (겹칠수 있음)
+
+btn6=Button(window, text="button #6")
+btn6.place(x=50,y=50)
+
+btn7=Button(window, text="button #7")
+btn7.place(x=70,y=70)
+
+
+btn8=Button(window, text="button #8")
+#btn8.place(x=0,y=300) # 보이지 않음 . 윈도우 밖에 지정했기 때문
+btn8.place(x=0,y=275) 
+
+#3)grid() : 자판기의 배치와 같은 것을 grid 방식임.  판넬같은곳에 위젯을 놓을 수 있는데 그 판넬같은 곳을 프레임이라고 함. 
+# grid() : 격자 위치 지정
+# Frame 위젯을 활용 -- window 안에 판넬을 만들어 주는 위젯(일부 영역을 만들때 사용)
+# 그 안에서만 위젯을 배치시킬수 있게.
+
+frame = Frame(window, width=300, height = 150)
+frame.place(x=0,y=150)
+
+b1 = Button(frame,text='1') # 윈도우에 붙이는게 아니라 프레임에 붙임.
+b1.grid(row=0, column=0)  # 가장 왼쪽 # 칸 : column, 행: row
+
+b2 = Button(frame,text='2') # 윈도우에 붙이는게 아니라 프레임에 붙임.
+b2.grid(row=0, column=1)  # 칸 : column, 행: row
+
+b3 = Button(frame,text='3') # 윈도우에 붙이는게 아니라 프레임에 붙임.
+b3.grid(row=0, column=2)  # 칸 : column, 행: row
+
+b4 = Button(frame,text='4') # 윈도우에 붙이는게 아니라 프레임에 붙임.
+b4.grid(row=1, column=0 , rowspan=2 , sticky=W+E+N+S)  
+# 행 병합 , 하지만 다음줄이 없어 보이지 않음. sticky는 동 서 남 북으로 붙으라는 것( W+E+N+S : 티킨터에 있는 상수 ) # 칸 : column, 행: row
+
+b5 = Button(frame,text='5') # 윈도우에 붙이는게 아니라 프레임에 붙임.
+b5.grid(row=1, column=1)  #칸 : column, 행: row
+
+b6 = Button(frame,text='6') # 윈도우에 붙이는게 아니라 프레임에 붙임.
+b6.grid(row=1, column=2)  # 칸 : column, 행: row
+
+b7 = Button(frame,text='7') # 윈도우에 붙이는게 아니라 프레임에 붙임.
+b7.grid(row=2, column=1 , columnspan=2, sticky= W+E)  # 칸 : column, 행: row , 열 병합한것을 왼쪽 , 오른쪽에 붙여sticky 
+
+
+#---------------------------------
+# 2. 윈도우를 화면에 보여주고 사용자의 이벤트를 감지하도록.....
+window.mainloop()
